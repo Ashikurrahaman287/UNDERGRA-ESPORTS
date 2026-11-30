@@ -25,7 +25,7 @@ A competitive esports tournament management platform built for organizing, hosti
 
 - **Frontend:** Next.js, React, TypeScript, Tailwind CSS
 - **Backend & Database:** Supabase (PostgreSQL, Authentication, Row-Level Security)
-- **Notifications & Payments:** SwiftSMS Gateway, bKash Payment Verification
+- **Notifications & Payments:** bKash Payment Verification
 - **Deployment:** Vercel
 
 ---
