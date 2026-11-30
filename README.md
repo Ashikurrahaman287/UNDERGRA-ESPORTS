@@ -74,7 +74,6 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
----
 
 ## Deployment
 
@@ -85,18 +84,11 @@ The application is optimized for deployment on **Vercel**:
 3. Add all required environment variables in the Vercel project settings.
 4. Deploy to production.
 
----
-
 ## Contributing
 
 Contributions, issues, and feature requests are welcome. Feel free to open a pull request or submit an issue in the repository.
-
----
 
 ## License
 
 This project is proprietary to **Undergraduate Hub**. All rights reserved.
 
-```
-
-```
