@@ -126,15 +126,18 @@ function AdminRegistrationsPage() {
       if (error) {
         const reviewErrors: Record<string, string> = {
           PAYMENT_NOT_PENDING: 'That payment is no longer pending review. Refresh the list.',
+          PAYMENT_NO_LONGER_ELIGIBLE: 'This payment no longer matches an eligible registration. Refresh the list and review its status.',
           PAID_ENTRY_REQUIRES_APPROVED_PAYMENT: 'A paid entry can only be approved after its payment is approved.',
           REGISTRATION_NOT_PENDING: 'That registration is no longer pending review. Refresh the list.',
           ENTRY_NOT_REVIEWABLE: 'That registration is no longer pending review. Refresh the list.',
+          ENTRY_NOT_FOUND: 'That registration could not be found. Refresh the list.',
+          REJECTION_REASON_REQUIRED: 'A rejection reason is required.',
           SELF_REVIEW_FORBIDDEN: 'You cannot review your own registration.',
           PAYMENT_REVIEWER_REQUIRED: 'Your account does not have payment-review permission.',
           COMPETITION_MANAGER_REQUIRED: 'Your account does not have competition-management permission.',
           TOURNAMENT_ADMIN_REQUIRED: 'Your account does not have tournament-admin permission.',
         }
-        throw new Error(reviewErrors[error.message] ?? 'The registration decision could not be saved.')
+        throw new Error(reviewErrors[error.message] ?? getAdminRequestErrorMessage(error, 'The registration decision could not be saved. Check your connection and refresh.'))
       }
       const successMessage = `${registration.team_name} ${decision === 'approve' ? 'approved' : 'rejected'} for ${registration.event_name}.`
       await loadRegistrations()
